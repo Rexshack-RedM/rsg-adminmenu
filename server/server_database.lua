@@ -15,7 +15,7 @@ local schema = {
         `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
         PRIMARY KEY (`id`),
         UNIQUE KEY `citizenid` (`citizenid`)
-    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4]],
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci]],
 
     [[CREATE TABLE IF NOT EXISTS `admin_logs` (
         `id` INT(11) NOT NULL AUTO_INCREMENT,
@@ -31,7 +31,7 @@ local schema = {
         PRIMARY KEY (`id`),
         KEY `category` (`category`),
         KEY `admin_citizenid` (`admin_citizenid`)
-    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4]],
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci]],
 
     [[CREATE TABLE IF NOT EXISTS `admin_player_history` (
         `id` INT(11) NOT NULL AUTO_INCREMENT,
@@ -44,7 +44,7 @@ local schema = {
         `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
         PRIMARY KEY (`id`),
         KEY `citizenid` (`citizenid`)
-    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4]],
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci]],
 
     [[CREATE TABLE IF NOT EXISTS `admin_chat_messages` (
         `id` INT(11) NOT NULL AUTO_INCREMENT,
@@ -56,7 +56,7 @@ local schema = {
         `message` VARCHAR(500) NOT NULL,
         `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
         PRIMARY KEY (`id`)
-    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4]],
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci]],
 
     [[CREATE TABLE IF NOT EXISTS `admin_reports` (
         `id` INT(11) NOT NULL AUTO_INCREMENT,
@@ -81,7 +81,7 @@ local schema = {
         `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
         `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
         PRIMARY KEY (`id`)
-    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4]],
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci]],
 
     [[CREATE TABLE IF NOT EXISTS `admin_report_messages` (
         `id` INT(11) NOT NULL AUTO_INCREMENT,
@@ -93,7 +93,7 @@ local schema = {
         `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
         PRIMARY KEY (`id`),
         FOREIGN KEY (`report_id`) REFERENCES `admin_reports`(`id`) ON DELETE CASCADE
-    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4]],
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci]],
 
     [[CREATE TABLE IF NOT EXISTS `admin_report_nearby_players` (
         `id` INT(11) NOT NULL AUTO_INCREMENT,
@@ -104,7 +104,7 @@ local schema = {
         `distance` FLOAT NOT NULL,
         PRIMARY KEY (`id`),
         FOREIGN KEY (`report_id`) REFERENCES `admin_reports`(`id`) ON DELETE CASCADE
-    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4]],
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci]],
 
     [[CREATE TABLE IF NOT EXISTS `admin_whitelist` (
         `id` INT(11) NOT NULL AUTO_INCREMENT,
@@ -118,14 +118,14 @@ local schema = {
         `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
         PRIMARY KEY (`id`),
         UNIQUE KEY `citizenid` (`citizenid`)
-    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4]],
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci]],
 
     [[CREATE TABLE IF NOT EXISTS `player_playtime` (
         `citizenid` VARCHAR(50) NOT NULL,
         `minutes` INT(11) NOT NULL DEFAULT 0,
         `last_seen` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
         PRIMARY KEY (`citizenid`)
-    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4]],
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci]],
 
     [[CREATE TABLE IF NOT EXISTS `admin_activity_log` (
         `id` INT(11) NOT NULL AUTO_INCREMENT,
@@ -133,7 +133,7 @@ local schema = {
         `online_count` INT(11) NOT NULL DEFAULT 0,
         `total_money` DECIMAL(15,2) NOT NULL DEFAULT 0,
         PRIMARY KEY (`id`)
-    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4]],
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci]],
 
     [[CREATE TABLE IF NOT EXISTS `adminmenu_teleports` (
         `id` INT(11) NOT NULL AUTO_INCREMENT,
@@ -147,7 +147,7 @@ local schema = {
         `created_by` VARCHAR(255) DEFAULT NULL,
         `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
         PRIMARY KEY (`id`)
-    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4]],
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci]],
 
     [[CREATE TABLE IF NOT EXISTS `adminmenu_blips` (
         `id` INT(11) NOT NULL AUTO_INCREMENT,
@@ -160,13 +160,13 @@ local schema = {
         `created_by` VARCHAR(255) DEFAULT NULL,
         `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
         PRIMARY KEY (`id`)
-    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4]],
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci]],
 
     [[CREATE TABLE IF NOT EXISTS `adminmenu_settings` (
         `setting_key` VARCHAR(64) NOT NULL,
         `setting_value` TEXT,
         PRIMARY KEY (`setting_key`)
-    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4]],
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci]],
 
     [[CREATE TABLE IF NOT EXISTS `adminmenu_custom_items` (
         `name` VARCHAR(64) NOT NULL,
@@ -178,7 +178,7 @@ local schema = {
         `created_by` VARCHAR(255) DEFAULT NULL,
         `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
         PRIMARY KEY (`name`)
-    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4]],
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci]],
 }
 
 -- columns added after the first release: { table, column, definition }
@@ -190,6 +190,38 @@ local addedColumns = {
     { 'admin_chat_messages', 'sender_discord_avatar_url', 'VARCHAR(500) DEFAULT NULL' },
     { 'admin_activity_log', 'total_money', 'DECIMAL(15,2) NOT NULL DEFAULT 0' },
 }
+
+-- every table above; used to bring older installs onto the same collation
+-- as rsg-core's `players` table so joins on citizenid work
+local ownTables = {
+    'admin_roles', 'admin_logs', 'admin_player_history', 'admin_chat_messages',
+    'admin_reports', 'admin_report_messages', 'admin_report_nearby_players',
+    'admin_whitelist', 'player_playtime', 'admin_activity_log',
+    'adminmenu_teleports', 'adminmenu_blips', 'adminmenu_settings', 'adminmenu_custom_items',
+}
+
+-- Tables created before 3.1.3 had no explicit collation, so they took the
+-- database default (often utf8mb4_unicode_ci) while `players` is
+-- utf8mb4_general_ci. Joining them fails with "Illegal mix of collations".
+-- Convert any of our tables whose text columns differ from players.citizenid.
+local function alignCollation()
+    local target = MySQL.scalar.await(
+        "SELECT COLLATION_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'players' AND COLUMN_NAME = 'citizenid'")
+    if type(target) ~= 'string' or not target:match('^utf8mb4_[%w_]+$') then return end
+
+    local placeholders = ('?,'):rep(#ownTables):sub(1, -2)
+    local params = { target }
+    for i = 1, #ownTables do params[i + 1] = ownTables[i] end
+    local rows = MySQL.query.await(
+        'SELECT DISTINCT TABLE_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND COLLATION_NAME IS NOT NULL AND COLLATION_NAME <> ? AND TABLE_NAME IN (' .. placeholders .. ')',
+        params) or {}
+
+    for _, row in ipairs(rows) do
+        local name = row.TABLE_NAME or row.table_name
+        print(('^3[%s] converting `%s` to %s to match players^7'):format(GetCurrentResourceName(), name, target))
+        MySQL.query.await(('ALTER TABLE `%s` CONVERT TO CHARACTER SET utf8mb4 COLLATE %s'):format(name, target))
+    end
+end
 
 local function ensureDatabase()
     local ok, err = pcall(function()
@@ -203,6 +235,12 @@ local function ensureDatabase()
             if (tonumber(exists) or 0) == 0 then
                 MySQL.query.await(('ALTER TABLE `%s` ADD COLUMN `%s` %s'):format(col[1], col[2], col[3]))
             end
+        end
+        -- a failed conversion only warns; the tables still work for
+        -- everything except the playtime joins
+        local okAlign, alignErr = pcall(alignCollation)
+        if not okAlign then
+            print(('^3[%s] collation check skipped: %s^7'):format(GetCurrentResourceName(), tostring(alignErr)))
         end
     end)
     if not ok then
