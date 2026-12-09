@@ -226,7 +226,7 @@ Make a ban action require Head Admin instead of Admin (`server/server.lua`):
 ```
 
 ## 11. Localisation
-Language files in `locales/`: `de`, `el`, `en`, `es`, `fr`, `ja`, `nl`, `pl`, `pt-br`, `ro`, `ru`. Set the language with `setr rsg:locale "en"` (falls back to `ox:locale`, then `en`). The NUI receives its strings from the client on open.
+Language files in `locales/`: `de`, `el`, `en`, `es`, `fr`, `ja`, `nl`, `pl`, `pt-br`, `ro`, `ru`, `zh-cn`, `zh-tw`. Set the language with `setr rsg:locale "en"` (falls back to `ox:locale`, then `en`). The NUI receives its strings from the client on open.
 
 ## 12. Server owner how-tos
 - **Add the first owner**: `add_principal identifier.license:YOUR_LICENSE group.god` in `server.cfg`, restart, then manage everyone else from the Admins page.
